@@ -1,5 +1,5 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
+import logo from '../assets/dPerfume-white.png';
 
 const Footer = () => {
   const footerStyle = {
@@ -9,11 +9,7 @@ const Footer = () => {
 
   const linkStyle = {
     color: '#fff',
-    textDecoration: 'none',
-    '&:hover': {
-      color: '#fff',
-      textDecoration: 'underline'
-    }
+    textDecoration: 'none'
   };
 
   return (
@@ -23,9 +19,9 @@ const Footer = () => {
         style={{ maxWidth: '1078px' }}
       >
         <div className="d-flex align-items-center">
-          <Link to="/D-Perfume-react" className="me-4">
+          <Link to="/" className="me-4">
             <img 
-              src="https://github.com/rochelwang1205/D-Perfume/blob/main/assets/images/d%E2%80%99Perfumewhite.png?raw=true" 
+              src={logo} 
               alt="D'Perfume logo"
               height="30"
             />
@@ -35,17 +31,17 @@ const Footer = () => {
         
         <ul className="list-unstyled d-none d-md-flex mb-0">
           <li className="me-4">
-            <Link to="/D-Perfume-react/product" style={linkStyle}>
+            <Link to="/product" style={linkStyle}>
               Product
             </Link>
           </li>
           <li className="me-4">
-            <Link to="/D-Perfume-react/blog" style={linkStyle}>
+            <Link to="/blog" style={linkStyle}>
               Blog
             </Link>
           </li>
           <li>
-            <Link to="/D-Perfume-react/contact" style={linkStyle}>
+            <Link to="/contact" style={linkStyle}>
               Contact
             </Link>
           </li>

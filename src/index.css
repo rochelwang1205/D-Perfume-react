@@ -29,3 +29,11 @@ body {
 .text-gray{
   color: #8D8D8D;
 }
+.intro-text{
+  padding: 2rem 1rem;
+}
+@media (min-width: 992px) {
+  .intro-text{
+    padding: 110px;
+  }
+}

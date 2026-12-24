@@ -1,16 +1,17 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import background from '../images/index10.jpg';
 
 const SubscriptionForm = () => {
   const [email, setEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // 處理訂閱邏輯
-    console.log('Submitted email:', email);
+    setSubmitted(true);
   };
 
   const backgroundStyle = {
-    backgroundImage: `url('https://github.com/hexschool/webLayoutTraining1st/blob/master/perfume-week6/index10.jpg?raw=true')`,
+    backgroundImage: `url(${background})`,
     backgroundRepeat: 'no-repeat',
     backgroundPosition: 'center',
     backgroundSize: 'cover',
@@ -34,9 +35,6 @@ const SubscriptionForm = () => {
       cursor: 'pointer',
       boxSizing: 'border-box',
       transition: 'background-color 0.3s ease',
-      '&:hover': {
-        backgroundColor: '#714e00',
-      }
     }
   };
 
@@ -54,6 +52,7 @@ const SubscriptionForm = () => {
                   type="email"
                   className="form-control"
                   placeholder="Your email address"
+                  aria-label="Email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   style={customStyles.input}
@@ -69,6 +68,11 @@ const SubscriptionForm = () => {
                   Subscribe
                 </button>
               </form>
+              {submitted && (
+                <p role="status" className="mt-3 mb-0 p-3 bg-white rounded">
+                  這是練習作品，沒有連接電子報服務，所以不會送出或保存你的信箱。
+                </p>
+              )}
             </div>
           </div>
         </div>

@@ -1,140 +1,94 @@
-import React, { useState } from 'react'
-import { Link } from 'react-router-dom'  // 重要：引入 Link
-import 'bootstrap/dist/css/bootstrap.min.css'
-import 'material-symbols/outlined.css'
-import PropTypes from 'prop-types'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { BookOpen, Contact, Heart, Menu, ShoppingCart, Store, User } from 'lucide-react'
+import logo from '../assets/dPerfume.png'
+import { useShop } from '../context/shop'
 
-const Navbar = ({ 
-  logo = '', 
-  cartItemCount = 0, 
-  navItems = [], 
-  mobileNavItems = [],
-  onLogoClick,
-  onNavItemClick 
-}) => {
+const product = { label: 'Product', to: '/product', Icon: Store }
+const login = { label: 'Log In', to: '/login', Icon: User }
+const wishlist = { label: 'Wishlist', to: '/wishlist', Icon: Heart }
+const cart = { label: 'Cart', to: '/cart', Icon: ShoppingCart }
+const blog = { label: 'Blog', to: '/blog', Icon: BookOpen }
+const contact = { label: 'Contact', to: '/contact', Icon: Contact }
+
+const desktopItems = [product, login, wishlist, cart]
+const mobileItems = [product, wishlist, blog, contact, login]
+
+const Navbar = () => {
+  const { cartCount } = useShop()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen)
-  }
-
-  const handleNavItemClick = (item) => {
-    if (onNavItemClick) {
-      onNavItemClick(item)
-    }
-    setIsMenuOpen(false)
-  }
+  const closeMenu = () => setIsMenuOpen(false)
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-light bg-white py-3 container">
+    <nav className="navbar navbar-expand-lg navbar-light bg-white py-3 container" aria-label="主選單">
       <div className="container-fluid d-flex justify-content-between align-items-center">
-        {/* Logo */}
-        {logo && (
-          <Link  // 使用 Link 替代 <a>
-            to="/D-Perfume-react"  // 導航到首頁
-            className="navbar-brand"
-            onClick={(e) => {
-              if (onLogoClick) onLogoClick()
-            }}
-          >
-            <img 
-              src={logo} 
-              alt="Logo" 
-              style={{ maxHeight: '50px' }} 
-            />
-          </Link>
-        )}
+        <Link to="/" className="navbar-brand" onClick={closeMenu}>
+          <img src={logo} alt="D'Perfume" style={{ maxHeight: '50px' }} />
+        </Link>
 
         {/* Desktop Navigation */}
-        <div className="d-none d-lg-flex align-items-center">
-          <ul className="navbar-nav d-flex flex-row gap-3">
-            {navItems.map((item, index) => (
-              <li 
-                key={index} 
-                className="nav-item d-flex align-items-center"
-              >
-                <Link  // 使用 Link 替代 <a>
-                  to={item.href}  // 使用 to 屬性
-                  className="nav-link d-flex align-items-center"
-                  onClick={() => handleNavItemClick(item)}
-                >
-                  {item.icon && (
-                    <span className="material-symbols-outlined me-1">
-                      {item.icon}
-                    </span>
-                  )}
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="navbar-nav d-none d-lg-flex flex-row gap-3">
+          {desktopItems.map(({ label, to, Icon }) => (
+            <li key={to} className="nav-item">
+              <Link to={to} className="nav-link d-flex align-items-center">
+                <Icon size={24} className="me-1" aria-hidden="true" />
+                {label}
+                {to === '/cart' && ` (${cartCount})`}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
         {/* Mobile Navigation */}
         <div className="d-lg-none d-flex align-items-center">
-          {/* Mobile Cart */}
-          {cartItemCount > 0 && (
-            <div className="position-relative me-3">
-              <span className="material-symbols-outlined">shopping_cart</span>
-              <span 
-                className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
+          <Link
+            to="/cart"
+            className="position-relative me-4 text-dark"
+            aria-label={`購物車，${cartCount} 件商品`}
+            onClick={closeMenu}
+          >
+            <ShoppingCart size={24} aria-hidden="true" />
+            {cartCount > 0 && (
+              <span
+                className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
                 style={{ fontSize: '0.6rem' }}
               >
-                {cartItemCount}
+                {cartCount}
               </span>
-            </div>
-          )}
-
-          {/* Mobile Hamburger Menu */}
-          <button 
-            className="navbar-toggler" 
-            type="button" 
-            onClick={toggleMenu}
+            )}
+          </Link>
+          <button
+            className="navbar-toggler"
+            type="button"
+            aria-label="開啟選單"
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen(true)}
           >
-            <span className="material-symbols-outlined">menu</span>
+            <Menu size={24} aria-hidden="true" />
           </button>
         </div>
       </div>
 
       {/* Mobile Menu Offcanvas */}
       {isMenuOpen && (
-        <div 
-          className="offcanvas offcanvas-top show h-auto d-lg-none" 
-          tabIndex="-1" 
-          data-bs-scroll="false"
-          backdrop="false"
-          style={{ 
-            visibility: 'visible', 
-            backgroundColor: 'white' 
-          }}
+        <div
+          className="offcanvas offcanvas-top show h-auto d-lg-none"
+          style={{ visibility: 'visible', backgroundColor: 'white' }}
         >
-          <div className="offcanvas-header">
-            <button 
-              type="button" 
-              className="btn-close text-reset" 
-              onClick={toggleMenu}
-            ></button>
+          <div className="offcanvas-header justify-content-end">
+            <button type="button" className="btn-close" aria-label="關閉選單" onClick={closeMenu} />
           </div>
           <div className="offcanvas-body bg-darkgray">
             <ul className="list-unstyled">
-              {mobileNavItems.map((item, index) => (
-                <li 
-                  key={index} 
-                  className="mb-3 border-bottom pb-2"
-                >
-                  <Link  // 使用 Link 替代 <a>
-                    to={item.href}  // 使用 to 屬性
+              {mobileItems.map(({ label, to, Icon }) => (
+                <li key={to} className="mb-3 border-bottom pb-2">
+                  <Link
+                    to={to}
                     className="text-decoration-none text-white d-flex align-items-center justify-content-center"
-                    onClick={() => {
-                      handleNavItemClick(item)
-                    }}
+                    onClick={closeMenu}
                   >
-                    {item.icon && (
-                      <span className="material-symbols-outlined me-2">
-                        {item.icon}
-                      </span>
-                    )}
-                    {item.label}
+                    <Icon size={24} className="me-2" aria-hidden="true" />
+                    {label}
                   </Link>
                 </li>
               ))}
@@ -144,27 +98,6 @@ const Navbar = ({
       )}
     </nav>
   )
-}
-
-Navbar.propTypes = {
-  logo: PropTypes.string,
-  cartItemCount: PropTypes.number,
-  navItems: PropTypes.arrayOf(
-    PropTypes.shape({
-      label: PropTypes.string.isRequired,
-      href: PropTypes.string,
-      icon: PropTypes.string
-    })
-  ),
-  mobileNavItems: PropTypes.arrayOf(
-    PropTypes.shape({
-      label: PropTypes.string.isRequired,
-      href: PropTypes.string,
-      icon: PropTypes.string
-    })
-  ),
-  onLogoClick: PropTypes.func,
-  onNavItemClick: PropTypes.func
 }
 
 export default Navbar
